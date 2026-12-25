@@ -10,12 +10,17 @@ class Book(BaseModel):
     title: str
     pages: int
 
+books = []
+
+
 @app.post("/book")
-def adding_book(book:Book):
-    return "You added "+ book.title
+def adding_book(book: Book):
+    books.append(book)
+    return "You added " + book.title
 
-
-
+@app.get("/books")
+def get_book():
+    return books
 
 @app.get("/food")
 def food():
