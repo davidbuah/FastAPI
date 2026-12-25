@@ -1,6 +1,21 @@
 from fastapi import FastAPI
+#In order to use the post endpoint we import the one below
+from pydantic import BaseModel
+
+
 
 app=FastAPI()
+
+class Book(BaseModel):
+    title: str
+    pages: int
+
+@app.post("/book")
+def adding_book(book:Book):
+    return "You added "+ book.title
+
+
+
 
 @app.get("/food")
 def food():
