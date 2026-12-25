@@ -24,3 +24,12 @@ def town(city:str):
 @app.get("/learn/{subject}")
 def learn(subject:str):
     return "I am learning "+ subject
+
+
+@app.get("/square/{value}")
+def find_square(value: int):
+    return value*value
+
+@app.get("/total/{num1}/{num2}")
+def total(num1: int, num2: int):
+    return num1+num2
