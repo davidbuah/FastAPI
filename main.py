@@ -21,5 +21,6 @@ def eat(food: str):
 def town(city:str):
     return "I live in " + city
 
-
-
+@app.get("/learn/{subject}")
+def learn(subject:str):
+    return "I am learning "+ subject
